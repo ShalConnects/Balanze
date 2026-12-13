@@ -65,27 +65,38 @@ export const SectionHeader: React.FC<{ title: string; subtitle?: string }> = ({
   </div>
 );
 
-export const ProductPreviewFrame: React.FC<{
-  src: string;
-  alt: string;
-  priority?: boolean;
-}> = ({ src, alt, priority }) => (
-  <div className="relative">
-    <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-primary blur-3xl opacity-20" />
-    <div className="relative overflow-hidden rounded-xl border border-white/40 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900">
-      <img
-        src={src}
-        alt={alt}
-        className="w-full h-auto object-cover object-top"
-        width={1643}
-        height={1060}
-        loading={priority ? 'eager' : 'lazy'}
-        decoding="async"
-        fetchPriority={priority ? 'high' : 'auto'}
-      />
+export const ProductVideoFrame: React.FC<{ mp4: string; webm: string; poster: string; label: string }> = ({
+  mp4,
+  webm,
+  poster,
+  label,
+}) => {
+  const reduceMotion =
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return (
+    <div className="relative">
+      <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-primary blur-3xl opacity-20" />
+      <div className="relative overflow-hidden rounded-xl border border-white/40 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900">
+        <video
+          className="block w-full h-auto"
+          width={1280}
+          height={720}
+          poster={poster}
+          aria-label={label}
+          autoPlay={!reduceMotion}
+          controls={reduceMotion}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        >
+          <source src={webm} type="video/webm" />
+          <source src={mp4} type="video/mp4" />
+        </video>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export const HighlightList: React.FC<{
   items: readonly string[];

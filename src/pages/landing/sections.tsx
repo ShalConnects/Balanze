@@ -11,7 +11,7 @@ import {
   PRODUCT_HUNT_BADGE,
   PRODUCT_HUNT_URL,
   PRODUCT_SHOTS,
-  HERO_SHOT,
+  HERO_VIDEO,
   PROOF_ITEMS,
 } from './content';
 import { scrollToId } from './hooks';
@@ -21,7 +21,7 @@ import {
   PrimaryButton,
   Section,
   SectionHeader,
-  ProductPreviewFrame,
+  ProductVideoFrame,
 } from './ui';
 import { LandingPricing } from './PricingSection';
 import { LandingLastWish } from './LastWishSection';
@@ -165,7 +165,7 @@ export const LandingHeroShot: React.FC = () => (
   >
     <div className="container mx-auto px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl landing-fade-in">
-        <ProductPreviewFrame src={HERO_SHOT.src} alt={HERO_SHOT.alt} priority />
+        <ProductVideoFrame {...HERO_VIDEO} />
       </div>
     </div>
   </section>

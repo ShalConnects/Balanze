@@ -53,6 +53,13 @@ export const HERO_SHOT = {
   caption: 'Balances, cashflow, and the widgets you actually use.',
 } as const;
 
+export const HERO_VIDEO = {
+  mp4: '/videos/balanze-launch.mp4',
+  webm: '/videos/balanze-launch.webm',
+  poster: '/videos/balanze-launch-poster.jpg',
+  label: 'Balanze in 45 seconds: multi-currency balances, lend & borrow, analytics and Last Wish',
+} as const;
+
 export const PRODUCT_SHOTS = [
   HERO_SHOT,
   {
